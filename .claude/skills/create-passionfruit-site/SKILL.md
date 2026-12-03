@@ -29,7 +29,7 @@ gh --version      # optional, enables direct GitHub repo creation
 ```
 
 If Node < 22.23.4 or missing: instruct the user to install the current Node (`brew install node` / nodejs.org) and come back.
-If pnpm missing: `npm install -g pnpm` or `corepack enable && corepack prepare pnpm@latest --activate`.
+If pnpm missing: `npm install -g pnpm@latest`, or `brew install pnpm`.
 If git missing: `xcode-select --install` (Mac) / git-scm.com (Windows) / `apt install git`.
 
 Don't announce success — only speak up if something needs the user's action.
@@ -69,6 +69,8 @@ git init -b main
 Don't make the first commit yet — `pnpm install` is about to modify the lockfile resolution cache, and `/onboard` will strip framework metadata before the first user-facing commit.
 
 ## Step 4: Install dependencies
+
+First, inside the clone, `pnpm --version` must print the version in `package.json`'s `packageManager`. pnpm 10 can't switch to it. If it fails or prints another version, fix pnpm as the clone's `.claude/skills/onboard/SKILL.md` prerequisites describe, then check again.
 
 ```bash
 pnpm install

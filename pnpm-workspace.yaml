@@ -2,3 +2,5 @@ allowBuilds:
   esbuild: true
   lefthook: true
   sharp: true
+  # deploy.yml: wrangler-action installs wrangler, which depends on workerd
+  workerd: true
