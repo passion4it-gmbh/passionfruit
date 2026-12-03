@@ -6,7 +6,7 @@ Content workflows for the passionfruit template. All content is bilingual (DE + 
 
 ## Recommended Claude Code plugins
 
-The template's `.claude/settings.json` **enables** four plugins from the default `claude-plugins-official` marketplace, but Claude Code does not auto-install them. If you see "plugin not found" warnings on first run, install them once with:
+The template's `.claude/settings.json` **enables** four plugins from the default `claude-plugins-official` marketplace, but Claude Code does not auto-install them. If you see "plugin not found" warnings on first run, install them once, then reload (or start a new session):
 
 ```bash
 /plugin install frontend-design@claude-plugins-official
@@ -38,7 +38,7 @@ Users who don't have the template yet install the plugin from any directory:
 /passionfruit:create-passionfruit-site
 ```
 
-The first command only registers the catalog; the second installs the plugin; `/reload-plugins` activates it in the open session (starting a new session works too). Asking for "a new passionfruit site" works in place of the third. `/passionfruit:create-passionfruit-site` does the equivalent of `pnpm create passionfruit my-site`: clones the template into a new directory, initializes git, runs `pnpm install`, and hands off to `/onboard`. This is the plugin-marketplace-first install path.
+The first command only registers the catalog; the second installs the plugin; `/reload-plugins` activates it in the open session. If the reload is unavailable or leaves the plugin pending, start a new session instead. Once the plugin is active, asking for "a new passionfruit site" works in place of `/passionfruit:create-passionfruit-site`. `/passionfruit:create-passionfruit-site` does the equivalent of `pnpm create passionfruit my-site`: clones the template into a new directory, initializes git, runs `pnpm install`, and hands off to `/onboard`. This is the plugin-marketplace-first install path.
 
 ### Astro Docs MCP (recommended)
 

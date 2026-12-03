@@ -280,7 +280,7 @@ The template ships its own Claude Code configuration. Two layers cooperate.
 
 Process-discipline plugins like `superpowers` are intentionally **not** enabled at project level — its TDD/spec/review loop is overkill for downstream non-technical users. Maintainers who want it should enable it at user level (`~/.claude/settings.json`).
 
-**Plugin manifest** (`.claude-plugin/marketplace.json` + `plugin.json`) declares this repo as an installable Claude Code plugin. From any directory, users run `/plugin marketplace add passion4it-gmbh/passionfruit` (registers the catalog), then `/plugin install passionfruit@passionfruit` and `/reload-plugins` (activates it in the open session), then `/passionfruit:create-passionfruit-site` (or just ask for a new passionfruit site) to bootstrap a fresh site without ever cloning the template manually. Downstream clones still get the skills automatically via `.claude/skills/`.
+**Plugin manifest** (`.claude-plugin/marketplace.json` + `plugin.json`) declares this repo as an installable Claude Code plugin. From any directory, users run `/plugin marketplace add passion4it-gmbh/passionfruit` (registers the catalog), then `/plugin install passionfruit@passionfruit` and `/reload-plugins` (or start a new session) to activate it, then `/passionfruit:create-passionfruit-site` (or just ask for a new passionfruit site) to bootstrap a fresh site without ever cloning the template manually. Downstream clones still get the skills automatically via `.claude/skills/`.
 
 **MCP servers** to recommend to downstream users:
 
