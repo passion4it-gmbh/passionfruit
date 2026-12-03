@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin.json",
   "name": "passionfruit",
   "displayName": "passionfruit",
-  "version": "0.6.0",
-  "description": "Bilingual Astro template that turns Claude Code into a web developer for non-technical users. Ships scaffolding skills for content, branding, and deployment.",
+  "version": "1.3.0",
+  "description": "Bilingual Astro template that turns Claude Code into a web developer for non-technical users. Ships scaffolding skills for content, branding, and deployment. Bundles the Astro Docs MCP server.",
   "author": {
     "name": "PASSION4IT GmbH",
     "email": "info@passion4it.de",

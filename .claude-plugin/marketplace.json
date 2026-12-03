@@ -12,7 +12,7 @@
     {
       "name": "passionfruit",
       "source": ".",
-      "description": "Bilingual Astro template skills: /onboard, /brand, /deploy, /new-post, /new-team-member, plus the passionfruit-content auto-loader."
+      "description": "Bilingual Astro template skills: /onboard, /brand, /deploy, /new-post, /new-team-member, plus the passionfruit-content auto-loader. Bundles the Astro Docs MCP server."
     }
   ]
 }

@@ -32,7 +32,7 @@ For users who installed the passionfruit plugin without cloning the template fir
 
 ### Astro Docs MCP
 
-The repo ships the first-party Astro Docs MCP in `.mcp.json`, so Claude reads current Astro 7 docs instead of guessing at APIs. Locally, Claude Code asks you to approve it the first time you open the repo; say yes. In a cloud session (claude.ai/code) it loads without asking, but the default network allowlist blocks it: add `mcp.docs.astro.build` to your environment's **Allowed domains**.
+The repo ships the first-party Astro Docs MCP in `.mcp.json`, so Claude reads current Astro 7 docs instead of guessing at APIs. Locally, Claude Code asks you to approve it the first time you open the repo; say yes. In a cloud session (claude.ai/code) it loads without asking, but the default network allowlist blocks it: add `mcp.docs.astro.build` to your environment's **Allowed domains**. Claude Projects threads don't load `.mcp.json`; there, add Astro Docs as a connector on your Claude account.
 
 ---
 
