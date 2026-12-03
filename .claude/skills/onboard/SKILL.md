@@ -27,7 +27,7 @@ git --version     # Must be installed
 echo "$CLAUDE_CODE_REMOTE"    # "true" in a claude.ai/code cloud session
 ```
 
-**In a cloud session (`CLAUDE_CODE_REMOTE=true`), never ask the user to install anything.** They have no terminal and no machine to install on. Node, pnpm and git come preinstalled. If Node is older than 22.23.4, download a current build from nodejs.org into `~/.local/node` and put its `bin` directory first on `PATH` for every later command, then continue. If `pnpm --version` doesn't print the pinned version, run `npm install -g --prefix ~/.local/pnpm pnpm@latest`, put `~/.local/pnpm/bin` first on `PATH` for every later command, and check again.
+**In a cloud session (`CLAUDE_CODE_REMOTE=true`), never ask the user to install anything.** They have no terminal and no machine to install on. Node, pnpm and git come preinstalled. If Node is older than 22.23.4, download a current build from nodejs.org into `~/.local/node` and put its `bin` directory first on `PATH` for every later command, then continue. If `pnpm --version` doesn't print the pinned version, run `npm install -g --prefix ~/.local/pnpm pnpm@<pinned version>`, put `~/.local/pnpm/bin` first on `PATH` for every later command, and check again.
 
 The rest of this section is for local sessions.
 
@@ -41,15 +41,17 @@ The rest of this section is for local sessions.
 >
 > After installing, restart your terminal and come back."
 
-**If pnpm is missing, or `pnpm --version` fails or doesn't print the pinned version:** usually an old pnpm. pnpm 10 can't switch to the version this project pins (`Failed to switch pnpm`).
+**If pnpm is missing, or `pnpm --version` fails or doesn't print the pinned version:** usually an old pnpm. pnpm 10 can't switch to the version this project pins (`Failed to switch pnpm`). Fill in the pinned version below.
 
 > "You need a current pnpm (our package manager). Install or update it with:
 >
-> `npm install -g pnpm@latest`
+> `npm install -g pnpm@<pinned version>`
 >
 > If you installed pnpm with Homebrew, run `brew upgrade pnpm` instead."
 
-Then check again. If it still fails, an older pnpm earlier on `PATH` wins: `which -a pnpm` lists them in order. Update that copy where it lives: a standalone install (`~/Library/pnpm`, `~/.local/share/pnpm` or `$PNPM_HOME`) by rerunning pnpm's installer (`curl -fsSL https://get.pnpm.io/install.sh | sh -`; Windows: `iwr https://get.pnpm.io/install.ps1 -useb | iex`), Homebrew's `pnpm@10` with `brew uninstall pnpm@10 && brew install pnpm`. Don't run `pnpm self-update` inside the project: it rewrites `packageManager`.
+Then check again. If it still fails, an older pnpm earlier on `PATH` wins: `which -a pnpm` (PowerShell: `Get-Command pnpm -All`) lists them in order. Update that copy where it lives: a standalone install (`~/Library/pnpm`, `~/.local/share/pnpm` or `$PNPM_HOME`) by rerunning pnpm's installer (`curl -fsSL https://get.pnpm.io/install.sh | sh -`; Windows: `iwr https://get.pnpm.io/install.ps1 -useb | iex`), then open a new terminal so its `PATH` change applies; Homebrew's `pnpm@10` with `brew install pnpm`, then take `pnpm@10`'s directory off `PATH`. Don't run `pnpm self-update` inside the project: it rewrites `packageManager`.
+
+Install dependencies only once `pnpm --version` in the repo root succeeds and prints the pinned version. If recovery doesn't get there, tell the user what failed and stop.
 
 **If git is missing:**
 
