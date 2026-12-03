@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   deploy:
-    if: ${{ vars.CLOUDFLARE_PROJECT_NAME != '' }}
+    if: ${{ vars.CLOUDFLARE_PROJECT_NAME != '' && !startsWith(github.head_ref, 'renovate/') }}
     runs-on: ubuntu-latest
     environment:
       name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
