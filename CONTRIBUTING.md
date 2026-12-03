@@ -13,6 +13,7 @@ The template's `.claude/settings.json` **enables** four plugins from the default
 /plugin install code-review@claude-plugins-official
 /plugin install claude-md-management@claude-plugins-official
 /plugin install playwright-skill@claude-plugins-official
+/reload-plugins
 ```
 
 | Plugin                 | What it gives you                                                                      |
