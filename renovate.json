@@ -1,4 +1,12 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["local>passion4it-gmbh/.github:renovate-config"]
+  "extends": ["local>passion4it-gmbh/.github:renovate-config"],
+  "packageRules": [
+    {
+      "description": "ci.yml's build-node-floor pins engines.node's floor; it moves with engines by hand, never to latest",
+      "matchManagers": ["github-actions"],
+      "matchDepNames": ["node"],
+      "enabled": false
+    }
+  ]
 }

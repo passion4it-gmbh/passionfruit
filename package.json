@@ -4,7 +4,7 @@
   "description": "Everyone can cook. Professional websites for everyone, powered by Claude Code.",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.8.0",
+  "packageManager": "pnpm@12.25.1",
   "author": {
     "name": "PASSION4IT GmbH",
     "email": "info@passion4it.de",
