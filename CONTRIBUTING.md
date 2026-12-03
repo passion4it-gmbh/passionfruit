@@ -30,15 +30,9 @@ The project skills (`passionfruit-content`, `/onboard`, `/brand`, `/deploy`, `/n
 
 For users who installed the passionfruit plugin without cloning the template first, `/create-passionfruit-site` does the equivalent of `pnpm create passionfruit my-site`: clones the template into a new directory, initializes git, runs `pnpm install`, and hands off to `/onboard`. This is the plugin-marketplace-first install path.
 
-### Astro Docs MCP (recommended)
+### Astro Docs MCP
 
-Add the first-party Astro Docs MCP for current Astro 7 docs without web search:
-
-```bash
-claude mcp add --transport http astro https://mcp.docs.astro.build/mcp
-```
-
-This is a project- or user-level config (your choice). It makes the difference between Claude guessing at Astro APIs and Claude reading them.
+The repo ships the first-party Astro Docs MCP in `.mcp.json`, so Claude reads current Astro 7 docs instead of guessing at APIs. Claude Code asks you to approve it the first time you open the repo; say yes.
 
 ---
 
