@@ -282,6 +282,6 @@ Process-discipline plugins like `superpowers` are intentionally **not** enabled 
 
 **Plugin manifest** (`.claude-plugin/marketplace.json` + `plugin.json`) declares this repo as an installable Claude Code plugin. Users can `/plugin marketplace add passion4it-gmbh/passionfruit` from any directory and then run `/create-passionfruit-site` to bootstrap a fresh site without ever cloning the template manually. Downstream clones still get the skills automatically via `.claude/skills/`.
 
-**MCP servers** ship in `.mcp.json` at the repo root. Claude Code asks each user to approve project servers the first time they open the repo.
+**MCP servers** ship in `.mcp.json` at the repo root. Local interactive sessions ask each user to approve them once. Cloud sessions (claude.ai/code) load them without asking, but the environment's network allowlist must include the server's host. Because the plugin's source is the repo root, enabling the plugin also starts these servers in every project, which is intended for a docs server.
 
-- **Astro Docs MCP** (`astro`) — `https://mcp.docs.astro.build/mcp`. First-party from the Astro team; gives Claude up-to-date Astro 7 docs without web search.
+- **Astro Docs MCP** (`astro`) — `https://mcp.docs.astro.build/mcp`. First-party from the Astro team; gives Claude up-to-date Astro 7 docs without web search. Cloud environments need `mcp.docs.astro.build` under **Allowed domains**.
