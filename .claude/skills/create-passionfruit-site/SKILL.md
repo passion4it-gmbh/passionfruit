@@ -23,13 +23,13 @@ Run silently:
 
 ```bash
 node --version    # must be >= 22.23.4
-pnpm --version    # must exist
+pnpm --version    # must be >= 11
 git --version     # must exist
 gh --version      # optional, enables direct GitHub repo creation
 ```
 
 If Node < 22.23.4 or missing: instruct the user to install the current Node (`brew install node` / nodejs.org) and come back.
-If pnpm missing: `npm install -g pnpm` or `corepack enable && corepack prepare pnpm@latest --activate`.
+If pnpm is missing or older than 11 (pnpm 10 can't switch to the version the template pins): `npm install -g pnpm@latest`, or `brew upgrade pnpm` if Homebrew installed it.
 If git missing: `xcode-select --install` (Mac) / git-scm.com (Windows) / `apt install git`.
 
 Don't announce success — only speak up if something needs the user's action.

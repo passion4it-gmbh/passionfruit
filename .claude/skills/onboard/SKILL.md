@@ -22,12 +22,12 @@ Before anything else, verify the user's environment. Run these checks silently:
 
 ```bash
 node --version    # Must be >= 22.23.4
-pnpm --version    # Must be installed
+pnpm --version    # Must succeed and print 11 or higher
 git --version     # Must be installed
 echo "$CLAUDE_CODE_REMOTE"    # "true" in a claude.ai/code cloud session
 ```
 
-**In a cloud session (`CLAUDE_CODE_REMOTE=true`), never ask the user to install anything.** They have no terminal and no machine to install on. Node, pnpm and git come preinstalled. If Node is older than 22.23.4, download a current build from nodejs.org into `~/.local/node` and put its `bin` directory first on `PATH` for every later command, then continue.
+**In a cloud session (`CLAUDE_CODE_REMOTE=true`), never ask the user to install anything.** They have no terminal and no machine to install on. Node, pnpm and git come preinstalled. If Node is older than 22.23.4, download a current build from nodejs.org into `~/.local/node` and put its `bin` directory first on `PATH` for every later command, then continue. If `pnpm --version` fails or prints a version below 11, run `npm install -g pnpm@latest` yourself.
 
 The rest of this section is for local sessions.
 
@@ -41,13 +41,13 @@ The rest of this section is for local sessions.
 >
 > After installing, restart your terminal and come back."
 
-**If pnpm is missing:**
+**If pnpm is missing, `pnpm --version` fails, or it prints a version below 11:** pnpm 10 and older can't switch to the pnpm version this project pins (`Failed to switch pnpm`).
 
-> "You need pnpm (our package manager). Install it with:
+> "You need a current pnpm (our package manager). Install or update it with:
 >
-> `npm install -g pnpm`
+> `npm install -g pnpm@latest`
 >
-> Or: `corepack enable && corepack prepare pnpm@latest --activate`"
+> If you installed pnpm with Homebrew, run `brew upgrade pnpm` instead."
 
 **If git is missing:**
 
