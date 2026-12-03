@@ -28,7 +28,15 @@ The project skills (`passionfruit-content`, `/onboard`, `/brand`, `/deploy`, `/n
 
 ### Bootstrapping from the plugin marketplace
 
-For users who installed the passionfruit plugin without cloning the template first, `/create-passionfruit-site` does the equivalent of `pnpm create passionfruit my-site`: clones the template into a new directory, initializes git, runs `pnpm install`, and hands off to `/onboard`. This is the plugin-marketplace-first install path.
+Users who don't have the template yet install the plugin from any directory:
+
+```text
+/plugin marketplace add passion4it-gmbh/passionfruit
+/plugin install passionfruit@passionfruit
+/passionfruit:create-passionfruit-site
+```
+
+The first command only registers the catalog; the second installs the plugin. Asking for "a new passionfruit site" works in place of the third. `/passionfruit:create-passionfruit-site` does the equivalent of `pnpm create passionfruit my-site`: clones the template into a new directory, initializes git, runs `pnpm install`, and hands off to `/onboard`. This is the plugin-marketplace-first install path.
 
 ### Astro Docs MCP (recommended)
 

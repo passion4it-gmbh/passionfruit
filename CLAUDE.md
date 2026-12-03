@@ -228,27 +228,27 @@ Options: `--size` (1536x1024 for landscapes, 1024x1536 for portraits), `--qualit
 
 ## 16. Commands
 
-| Command                       | Purpose                                                                                       |
-| ----------------------------- | --------------------------------------------------------------------------------------------- |
-| `pnpm dev`                    | Local dev server                                                                              |
-| `pnpm build`                  | Production build (sync + lint + typecheck + astro build)                                      |
-| `pnpm preview`                | Preview built output                                                                          |
-| `pnpm typecheck`              | `astro check` + `tsc --noEmit`                                                                |
-| `pnpm lint`                   | ESLint + Prettier with autofix                                                                |
-| `pnpm lint:a11y`              | Accessibility lint (alt-text = error, rest = warn)                                            |
-| `pnpm test`                   | Bilingual + og-generator unit tests                                                           |
-| `pnpm check:spelling`         | Spell check content markdown (DE + EN)                                                        |
-| `pnpm check:links`            | Broken link check on built output                                                             |
-| `pnpm check:all`              | Spelling + a11y + build + link check (full CI locally)                                        |
-| `pnpm generate-og`            | Regenerate localized OG sharing images from project data                                      |
-| `pnpm generate-image`         | Generate images via GPT Image (needs `OPENAI_API_KEY`)                                        |
-| `pnpm sync:component-catalog` | Regenerate the component catalog block in `src/components/CLAUDE.md` from sidecar frontmatter |
-| `/create-passionfruit-site`   | Bootstrap a new passionfruit site from outside the template (plugin-only path)                |
-| `/onboard`                    | Personalize a fresh template for a new business or migrate an existing site                   |
-| `/brand`                      | Replace placeholder favicon and OG image with your own                                        |
-| `/deploy`                     | Interactive Cloudflare Pages deployment setup                                                 |
-| `/new-post`                   | Scaffold a bilingual blog post (DE + EN)                                                      |
-| `/new-team-member`            | Scaffold a bilingual team member entry (DE + EN)                                              |
+| Command                                  | Purpose                                                                                       |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `pnpm dev`                               | Local dev server                                                                              |
+| `pnpm build`                             | Production build (sync + lint + typecheck + astro build)                                      |
+| `pnpm preview`                           | Preview built output                                                                          |
+| `pnpm typecheck`                         | `astro check` + `tsc --noEmit`                                                                |
+| `pnpm lint`                              | ESLint + Prettier with autofix                                                                |
+| `pnpm lint:a11y`                         | Accessibility lint (alt-text = error, rest = warn)                                            |
+| `pnpm test`                              | Bilingual + og-generator unit tests                                                           |
+| `pnpm check:spelling`                    | Spell check content markdown (DE + EN)                                                        |
+| `pnpm check:links`                       | Broken link check on built output                                                             |
+| `pnpm check:all`                         | Spelling + a11y + build + link check (full CI locally)                                        |
+| `pnpm generate-og`                       | Regenerate localized OG sharing images from project data                                      |
+| `pnpm generate-image`                    | Generate images via GPT Image (needs `OPENAI_API_KEY`)                                        |
+| `pnpm sync:component-catalog`            | Regenerate the component catalog block in `src/components/CLAUDE.md` from sidecar frontmatter |
+| `/passionfruit:create-passionfruit-site` | Bootstrap a new passionfruit site from outside the template (plugin-only path)                |
+| `/onboard`                               | Personalize a fresh template for a new business or migrate an existing site                   |
+| `/brand`                                 | Replace placeholder favicon and OG image with your own                                        |
+| `/deploy`                                | Interactive Cloudflare Pages deployment setup                                                 |
+| `/new-post`                              | Scaffold a bilingual blog post (DE + EN)                                                      |
+| `/new-team-member`                       | Scaffold a bilingual team member entry (DE + EN)                                              |
 
 ## 17. Claude Code setup
 
@@ -280,7 +280,7 @@ The template ships its own Claude Code configuration. Two layers cooperate.
 
 Process-discipline plugins like `superpowers` are intentionally **not** enabled at project level — its TDD/spec/review loop is overkill for downstream non-technical users. Maintainers who want it should enable it at user level (`~/.claude/settings.json`).
 
-**Plugin manifest** (`.claude-plugin/marketplace.json` + `plugin.json`) declares this repo as an installable Claude Code plugin. Users can `/plugin marketplace add passion4it-gmbh/passionfruit` from any directory and then run `/create-passionfruit-site` to bootstrap a fresh site without ever cloning the template manually. Downstream clones still get the skills automatically via `.claude/skills/`.
+**Plugin manifest** (`.claude-plugin/marketplace.json` + `plugin.json`) declares this repo as an installable Claude Code plugin. From any directory, users run `/plugin marketplace add passion4it-gmbh/passionfruit` (registers the catalog), then `/plugin install passionfruit@passionfruit`, then `/passionfruit:create-passionfruit-site` (or just ask for a new passionfruit site) to bootstrap a fresh site without ever cloning the template manually. Downstream clones still get the skills automatically via `.claude/skills/`.
 
 **MCP servers** to recommend to downstream users:
 

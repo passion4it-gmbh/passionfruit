@@ -1,6 +1,6 @@
 ---
 name: create-passionfruit-site
-description: Use when the user wants to START a new passionfruit website from scratch — typical phrasings are "create a new passionfruit site", "start a new site from the passionfruit template", "bootstrap a passionfruit project", or invoking `/create-passionfruit-site`. Clones the template into a new directory, initializes git, installs dependencies, and hands off to `/onboard`. Do NOT use when the user is already working inside an existing passionfruit site (they want `/onboard` directly).
+description: Use when the user wants to START a new passionfruit website from scratch — typical phrasings are "create a new passionfruit site", "start a new site from the passionfruit template", "bootstrap a passionfruit project", or invoking `/passionfruit:create-passionfruit-site`. Clones the template into a new directory, initializes git, installs dependencies, and hands off to `/onboard`. Do NOT use when the user is already working inside an existing passionfruit site (they want `/onboard` directly).
 ---
 
 # Bootstrap a new passionfruit site
@@ -9,7 +9,7 @@ This skill turns a Claude Code session with no project into a personalized passi
 
 ## When to trigger
 
-- User explicitly runs `/create-passionfruit-site`
+- User explicitly runs `/passionfruit:create-passionfruit-site` (plugin skills are namespaced by plugin name)
 - User says "create a new passionfruit site", "I want to build a website with passionfruit", "bootstrap a passionfruit project"
 - The cwd is **not** already a passionfruit repo (no `.claude-plugin/plugin.json` with `"name": "passionfruit"`)
 
