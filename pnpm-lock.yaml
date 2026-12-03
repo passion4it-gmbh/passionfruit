@@ -314,7 +314,7 @@ importers:
         version: 1.1.2(prettier@3.10.1)
       satori:
         specifier: ^0.64.1
-        version: 0.64.1
+        version: 0.64.2
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
@@ -3528,8 +3528,8 @@ packages:
     resolution: {integrity: sha512-Nf4eMGE2O5vnJG7KPCRyksWS9gVKSYoUWtPeMXRRxwZSPVQhSGtL602xVYS65LvMkHmkvKa7xpauF0+/5pPwrg==}
     hasBin: true
 
-  satori@0.64.1:
-    resolution: {integrity: sha512-RJOegIhmH64nsSJ54oZQn+HvE35LoIcpEF4dF/qE0Ct47Y4S9lFk9fQ/igAsTrtjZKVbztTN+q+gAhs9QeqJ9A==}
+  satori@0.64.2:
+    resolution: {integrity: sha512-UQIozeBEIboN9CprknL9D4yIM0eS4NBPDZZsxUp5SZSZR5EIpL4TX1fmb61PB0V0e2oEvLAFbkP/+vz+gY9+1A==}
     engines: {node: '>=16'}
 
   satteri@0.11.7:
@@ -7357,7 +7357,7 @@ snapshots:
     dependencies:
       suf-log: 2.5.3
 
-  satori@0.64.1:
+  satori@0.64.2:
     dependencies:
       '@shuding/opentype.js': 1.4.0-beta.0
       css-background-parser: 0.1.0
